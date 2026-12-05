@@ -1,0 +1,23 @@
+import numpy as np
+
+def adamw_step(w: list, m: list, v: list, grad: list, lr: float = 0.001, beta1: float = 0.9, beta2: float = 0.999, weight_decay: float = 0.01, eps: float = 1e-8) -> dict:
+    """
+    Returns a dictionary with new_w, new_m, and new_v.
+    """
+    # Write code here
+    w = np.array(w,dtype=float)
+    m = np.array(m,dtype=float)
+    v = np.array(v,dtype=float)
+    g = np.array(grad,dtype=float)
+    new_m = beta1 * m + (1 - beta1)*g
+    new_v = beta2 * v + (1 - beta2)*(g**2)
+    # Adam update
+    new_w = w - lr * new_m / (np.sqrt(new_v) + eps)
+    # Decoupled weight decay
+    new_w = new_w - lr * weight_decay * w
+    return {
+        "new_w": new_w.tolist(),
+        "new_m": new_m.tolist(),
+        "new_v": new_v.tolist()
+           }
+    
